@@ -1,4 +1,5 @@
 import * as path from 'path';
+import { vi } from 'vitest';
 
 import { Config } from '../../../../bin/contracts/Config';
 import { baseConfig } from '../../../../bin/entities/Config/baseConfig';
@@ -36,15 +37,16 @@ describe('Success cases', () => {
   test('It logs the configuration when debug mode is enabled', async () => {
     const USER_CONFIG_PATH = path.join(process.cwd(), 'testdata', 'figmagicrc');
     // mock console.log to reduce the noise in the terminal
-    const mocks = [jest.spyOn(global.console, 'log').mockImplementation()];
+    const mocks = [
+      vi.spyOn(global.console, 'log').mockImplementation(() => {}),
+    ];
 
-    const configuration = await createConfiguration(
-      {} as Config,
-      USER_CONFIG_PATH,
-      ['--debug'],
+    await createConfiguration({} as Config, USER_CONFIG_PATH, ['--debug']);
+
+    // The logged configuration must never contain a real token
+    expect(global.console.log).toHaveBeenCalledWith(
+      expect.objectContaining({ token: '***' }),
     );
-
-    expect(global.console.log).toHaveBeenCalledWith(configuration);
 
     mocks.forEach((spy) => spy.mockRestore());
   });

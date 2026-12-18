@@ -14,25 +14,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: 22
-
-      - name: Cache dependencies
-        uses: actions/cache@v4
-        with:
-          path: ~/.npm
-          key: npm-${{ hashFiles('package-lock.json') }}
-          restore-keys: npm-
+          node-version: 26
+          cache: npm
 
       - name: Install dependencies
-        run: |
-          npm ci --ignore-scripts
-          npm audit fix --force
-          npm install -g
+        run: npm ci --ignore-scripts
 
       - name: Test
         run: npm test
@@ -44,52 +35,22 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Run
-        run: npm run figmagic
-      #- name: Run, then check for files
-      #  run: |
-      #    npm run figmagic
-      #    \[ -d .figmagic \]
-      #    \[ -f .figmagic/figma.json \]
-      #  env:
-      #    FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
-      #    FIGMA_URL: ${{ secrets.FIGMA_URL }}
-
-      - name: Codecov
-        uses: codecov/codecov-action@v4
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-
-      - name: Send coverage report with Code Climate
-        uses: paambaati/codeclimate-action@v9.0.0
-        env:
-          CC_TEST_REPORTER_ID: ${{ secrets.CC_TEST_REPORTER_ID }}
-        with:
-          coverageCommand: npm test
-          coverageLocations: ${{ github.workspace }}/jest-coverage/lcov.info:lcov
+      - name: Smoke test
+        run: node build/index.js init
 
   build-windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: 22
-
-      - name: Cache dependencies
-        uses: actions/cache@v4
-        with:
-          path: ~/.npm
-          key: npm-${{ hashFiles('package-lock.json') }}
-          restore-keys: npm-
+          node-version: 26
+          cache: npm
 
       - name: Install dependencies
-        run: |
-          npm ci --ignore-scripts
-          npm audit fix --force
-          npm install -g
+        run: npm ci --ignore-scripts
 
       - name: Test
         run: echo Skipping tests on Windows because of weird platform issues... #npm test
@@ -101,26 +62,19 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Run
-        run: npm run figmagic
-      #- name: Run, then check for files
-      #  run: |
-      #    npm run figmagic
-      #    Test-Path .figmagic
-      #    Test-Path .figmagic/figma.json -PathType leaf
-      #  env:
-      #    FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
-      #    FIGMA_URL: ${{ secrets.FIGMA_URL }}
+      - name: Smoke test
+        run: node build/index.js init
 
   publish-npm:
     needs: ['build-unix', 'build-windows']
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 26
           registry-url: https://registry.npmjs.org/
+          cache: npm
       - run: |
           npm ci --ignore-scripts
           npm run build

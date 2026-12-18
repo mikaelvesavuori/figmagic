@@ -1,25 +1,20 @@
 import fs from 'fs';
+import path from 'path';
 
 import { ErrorCreateMissingFoldersFromPath } from '../errors/errors';
 
 /**
- * @description Create a recursive set of folders from a slash-separated path.
+ * @description Create the directory (tree) needed for a file path to be written.
+ * A trailing slash marks the argument as a directory path itself.
  */
 export function createMissingFoldersFromPath(filePath: string): void {
   if (!filePath) throw Error(ErrorCreateMissingFoldersFromPath);
 
-  const requiresFolder = filePath.includes('/');
-  if (!requiresFolder) return;
+  const directoryPath =
+    filePath.endsWith('/') || filePath.endsWith(path.sep)
+      ? filePath
+      : path.dirname(filePath);
 
-  const directoryPath = (() => {
-    let folder = '';
-    filePath.split('/').forEach((pathSection: string) => {
-      // Unless this looks like a file path, add one more directory subpath
-      if (!pathSection.includes('.')) folder += `${pathSection}/`;
-    });
-    return folder;
-  })();
-
-  if (!fs.existsSync(directoryPath))
+  if (directoryPath && !fs.existsSync(directoryPath))
     fs.mkdirSync(directoryPath, { recursive: true });
 }

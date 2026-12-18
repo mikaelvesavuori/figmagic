@@ -1,13 +1,11 @@
 import { FRAME as Frame } from '../../../contracts/Figma';
 import { MediaQueryTokens } from '../../../contracts/Tokens';
-
-import { sanitizeString } from '../../../frameworks/string/sanitizeString';
-
 import {
   ErrorSetupMediaQueryTokensMissingProps,
   ErrorSetupMediaQueryTokensNoChildren,
   ErrorSetupMediaQueryTokensNoFrame,
 } from '../../../frameworks/errors/errors';
+import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 
 /**
  * @description Places all Figma media queries into a clean object

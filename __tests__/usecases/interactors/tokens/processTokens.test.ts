@@ -1,6 +1,5 @@
-import { processTokens } from '../../../../bin/usecases/interactors/tokens/processTokens';
-
 import { baseConfig } from '../../../../bin/entities/Config/baseConfig';
+import { processTokens } from '../../../../bin/usecases/interactors/tokens/processTokens';
 import { borderWidthsFrame } from '../../../../testdata/frames/borderWidthsFrame';
 import { colorFrame } from '../../../../testdata/frames/colorFrame';
 import { delayFrame } from '../../../../testdata/frames/delaysFrame';

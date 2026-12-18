@@ -1,9 +1,8 @@
-import { makeFigmagicElement } from '../../../entities/FigmagicElement';
-
 import { Config } from '../../../contracts/Config';
 import { Components, FRAME as Frame } from '../../../contracts/Figma';
 import { FigmaElement } from '../../../contracts/FigmaElement';
 import { FigmagicElement } from '../../../contracts/FigmagicElement';
+import { makeFigmagicElement } from '../../../entities/FigmagicElement';
 
 import { ErrorProcessElements } from '../../../frameworks/errors/errors';
 
@@ -30,7 +29,7 @@ export function processElements(
     makeFigmagicElement(
       element,
       config,
-      components[element.id].description,
+      components[element.id]?.description ?? '',
       isGraphicElement,
     ),
   );

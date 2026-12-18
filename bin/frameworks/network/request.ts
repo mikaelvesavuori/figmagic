@@ -1,80 +1,119 @@
-import fs from 'fs';
 import https, { RequestOptions } from 'https';
 
-import { checkIfExists } from '../filesystem/checkIfExists';
 import { isJsonString } from '../filesystem/isJsonString';
 
+const FIGMA_API_HOST = 'api.figma.com';
+const REQUEST_TIMEOUT_MS = 30000;
+const MAX_RATE_LIMIT_RETRIES = 3;
+const MAX_RETRY_DELAY_MS = 60000;
+
 /**
- * @description HTTPS request helper function.
+ * @description HTTPS request helper function for the Figma API.
+ * Accepts either an API path (e.g. `/v1/files/:id`) or a full Figma API URL.
+ * Requests are pinned to the Figma API host; anything else is rejected.
  */
 export async function request(
   urlPath: string,
   figmaToken?: string,
+  retriesLeft: number = MAX_RATE_LIMIT_RETRIES,
 ): Promise<any> {
+  if (!urlPath) throw Error('Missing URL path for request');
+
+  let hostname = FIGMA_API_HOST;
+  let path = urlPath;
+
+  if (/^https?:\/\//i.test(urlPath)) {
+    let url: URL;
+    try {
+      url = new URL(urlPath);
+    } catch {
+      throw Error(`Invalid URL: ${urlPath}`);
+    }
+
+    if (url.hostname !== FIGMA_API_HOST) {
+      throw Error(
+        `Refusing to send a request to non-Figma API host: ${url.hostname}`,
+      );
+    }
+
+    hostname = url.hostname;
+    path = url.pathname + url.search;
+  }
+
   const options: RequestOptions = {
-    hostname: 'api.figma.com',
-    path: urlPath,
+    hostname,
+    path,
     port: 443,
     method: 'GET',
+    timeout: REQUEST_TIMEOUT_MS,
     headers: {
       'Content-Type': 'application/json',
       'Accept-Charset': 'UTF-8',
+      ...(figmaToken ? { 'X-Figma-Token': figmaToken } : {}),
     },
   };
-
-  if (urlPath.includes('https://') || urlPath.includes('http://')) {
-    const urlPathWithoutProtocol = urlPath
-      .replace('https://', '')
-      .replace('http://', '');
-    const indexFirstSlash = urlPathWithoutProtocol.indexOf('/');
-    const hostname = urlPathWithoutProtocol.substring(0, indexFirstSlash);
-    const path = urlPathWithoutProtocol.substring(
-      indexFirstSlash,
-      urlPathWithoutProtocol.length,
-    );
-
-    options.hostname = hostname;
-    options.path = path;
-  }
-
-  /**
-   * This is a basic implementation so we can use our own
-   * public key and certificate.
-   *
-   * TODO: Make this customizable and get feedback on first version.
-   */
-  const keyPath = `${process.cwd()}/key.pem`;
-  const certPath = `${process.cwd()}/cert.pem`;
-  // @ts-ignore
-  if (checkIfExists(keyPath)) options.key = getFile(keyPath);
-  // @ts-ignore
-  if (checkIfExists(certPath)) options.cert = getFile(certPath);
-
-  if (figmaToken)
-    options.headers = {
-      ...options.headers,
-      'X-Figma-Token': figmaToken,
-    };
 
   let data = '';
 
   return new Promise((resolve, reject) => {
-    https
-      .get(options, (resp) => {
-        resp.on('data', (chunk) => {
-          // @ts-ignore
-          if (resp.statusCode >= 200 && resp.statusCode < 300) data += chunk;
-          else reject(`Not OK: Status code is ${resp.statusCode}`);
-        });
-        resp.on('end', () => {
-          if (isJsonString(data)) resolve(JSON.parse(data));
-          resolve(data);
-        });
-      })
-      .on('error', (error) => reject(error));
+    const req = https.get(options, (resp) => {
+      const statusCode = resp.statusCode ?? 0;
+      if (statusCode === 429 && retriesLeft > 0) {
+        resp.resume();
+        const retryAfter = Number(resp.headers['retry-after']);
+        const delayMs =
+          Number.isFinite(retryAfter) && retryAfter >= 0
+            ? Math.min(retryAfter * 1000, MAX_RETRY_DELAY_MS)
+            : 2000;
+        resolve(
+          sleep(delayMs).then(() =>
+            request(urlPath, figmaToken, retriesLeft - 1),
+          ),
+        );
+        return;
+      }
+      resp.on('data', (chunk) => {
+        if (statusCode >= 200 && statusCode < 300) data += chunk;
+      });
+      resp.on('end', () => {
+        if (statusCode < 200 || statusCode >= 300) {
+          const hint =
+            statusCode === 429
+              ? ` (rate limited${
+                  resp.headers['retry-after']
+                    ? `, retry after ${resp.headers['retry-after']}s`
+                    : ''
+                }${
+                  resp.headers['x-figma-upgrade-link']
+                    ? `; see ${resp.headers['x-figma-upgrade-link']}`
+                    : ''
+                })`
+              : '';
+          reject(
+            new Error(
+              `Request to ${path} failed with status code ${statusCode}${hint}`,
+            ),
+          );
+          return;
+        }
+        if (isJsonString(data)) {
+          try {
+            resolve(JSON.parse(data));
+            return;
+          } catch {
+            // Fall through and resolve with the raw body
+          }
+        }
+        resolve(data);
+      });
+      resp.on('error', (error) => reject(error));
+    });
+    req.on('timeout', () =>
+      req.destroy(new Error(`Request to ${path} timed out`)),
+    );
+    req.on('error', (error) => reject(error));
   });
 }
 
-function getFile(filePath: string): Buffer {
-  return fs.readFileSync(filePath);
-}
+const sleep = (ms: number): Promise<void> =>
+  new Promise((resolve) => setTimeout(resolve, ms));

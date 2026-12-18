@@ -1,14 +1,10 @@
+import { ProcessedToken } from '../../contracts/ProcessedToken';
 import { FileType, WriteOperation } from '../../contracts/Write';
-
+import { ErrorWriteFile, ErrorWriteFileWrongType } from '../errors/errors';
+import { acceptedFileTypes } from '../system/acceptedFileTypes';
 import { createFolder } from './createFolder';
-import { createMissingFoldersFromPath } from './createMissingFoldersFromPath';
 import { prepareWrite } from './prepareWrite';
 import { write } from './write';
-
-import { acceptedFileTypes } from '../system/acceptedFileTypes';
-
-import { ProcessedToken } from '../../contracts/ProcessedToken';
-import { ErrorWriteFile, ErrorWriteFileWrongType } from '../errors/errors';
 
 /**
  * @description Handles writing files to disk, complete with pre-processing.
@@ -35,9 +31,7 @@ export function writeFile(writeOperation: WriteOperation): void {
   if (!acceptedFileTypes.includes(fileType))
     throw Error(ErrorWriteFileWrongType);
 
-  if (fileType === 'component' || fileType === 'graphic')
-    createMissingFoldersFromPath(path);
-  else createFolder(path);
+  createFolder(path);
 
   const fixedName = name.split('/')[name.split('/').length - 1];
 

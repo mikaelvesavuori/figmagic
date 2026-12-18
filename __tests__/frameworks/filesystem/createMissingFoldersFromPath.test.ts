@@ -1,9 +1,6 @@
 import fs from 'fs';
-import trash from 'trash';
-
-import { createMissingFoldersFromPath } from '../../../bin/frameworks/filesystem/createMissingFoldersFromPath';
-
 import { ErrorCreateMissingFoldersFromPath } from '../../../bin/frameworks/errors/errors';
+import { createMissingFoldersFromPath } from '../../../bin/frameworks/filesystem/createMissingFoldersFromPath';
 
 describe('Failure cases', () => {
   test('It should throw an error if no argument is provided', () => {
@@ -21,16 +18,22 @@ describe('Success cases', () => {
     createMissingFoldersFromPath(PATH);
     const FILE_EXISTS = fs.existsSync(PATH);
     expect(FILE_EXISTS).toBe(true);
-    await trash('___createMissingFoldersFromPath1___');
+    fs.rmSync('___createMissingFoldersFromPath1___', {
+      recursive: true,
+      force: true,
+    });
   });
 
-  test('It should not do anything if the path does not contain subfolders', async () => {
-    const PATH = `./___createMissingFoldersFromPath2___`;
+  test('It should create the parent directory of a given file path', async () => {
+    const PATH = `./___createMissingFoldersFromPath2___/file.txt`;
 
     createMissingFoldersFromPath(PATH);
-    const FILE_EXISTS = fs.existsSync(PATH);
+    const FILE_EXISTS = fs.existsSync(`./___createMissingFoldersFromPath2___`);
     expect(FILE_EXISTS).toBe(true);
-    await trash('___createMissingFoldersFromPath2___');
+    fs.rmSync('___createMissingFoldersFromPath2___', {
+      recursive: true,
+      force: true,
+    });
   });
 
   test('It should not do anything if the path does not contain slashes', async () => {
@@ -39,6 +42,9 @@ describe('Success cases', () => {
     createMissingFoldersFromPath(PATH);
     const FILE_EXISTS = fs.existsSync(PATH);
     expect(FILE_EXISTS).toBe(false);
-    await trash('___createMissingFoldersFromPath3___');
+    fs.rmSync('___createMissingFoldersFromPath3___', {
+      recursive: true,
+      force: true,
+    });
   });
 });

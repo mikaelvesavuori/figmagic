@@ -1,14 +1,13 @@
-import { Config } from '../../../contracts/Config';
+import { Config, Overwrite } from '../../../contracts/Config';
+
 import { FigmagicElement } from '../../../contracts/FigmagicElement';
 import { WriteOperation } from '../../../contracts/Write';
-
+import { ErrorWriteElements } from '../../../frameworks/errors/errors';
 import { checkIfExists } from '../../../frameworks/filesystem/checkIfExists';
 import { getSvgFileData } from '../../../frameworks/filesystem/getSvgFileData';
 import { writeFile } from '../../../frameworks/filesystem/writeFile';
 import { cleanSvgData } from '../../../frameworks/string/cleanSvgData';
 import { sanitizeStringPascalCase } from '../../../frameworks/string/sanitizeString';
-
-import { ErrorWriteElements } from '../../../frameworks/errors/errors';
 
 /**
  * @description Funnel function to write all the wanted files per element
@@ -141,14 +140,25 @@ const makeFixedConfig = (
 /**
  * @description Helper to consolidate writing the different types of files.
  */
+const OVERWRITE_KEY_BY_TYPE: Record<string, keyof Overwrite> = {
+  component: 'react',
+  graphic: 'graphic',
+  css: 'css',
+  description: 'description',
+  story: 'storybook',
+  styled: 'styled',
+};
+
 const writeFileHelper = (
   config: WriteOperation,
   type: string,
   format: string,
   fileExists?: boolean | undefined,
 ): void => {
+  const overwriteKey = OVERWRITE_KEY_BY_TYPE[type];
   // @ts-ignore
-  const shouldOverwrite = config.overwrite[type] || false;
+  const shouldOverwrite =
+    (overwriteKey && config.overwrite[overwriteKey]) || false;
   const forceUpdate = config.forceUpdate;
 
   if (!fileExists || shouldOverwrite || forceUpdate) {

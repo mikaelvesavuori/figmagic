@@ -1,6 +1,5 @@
-import { makeBorderWidthTokens } from '../../../../bin/entities/Token/logic/makeBorderWidthTokens';
-
 import { FRAME as Frame } from '../../../../bin/contracts/Figma';
+import { makeBorderWidthTokens } from '../../../../bin/entities/Token/logic/makeBorderWidthTokens';
 
 import {
   borderWidthsFrame,

@@ -22,8 +22,7 @@ figmagic.json
 /typedoc-docs
 
 # Files generated from tests
-/jest-coverage
-**/jest-coverage
+/coverage
 /__testing
 /__test-*
 /__graphics__

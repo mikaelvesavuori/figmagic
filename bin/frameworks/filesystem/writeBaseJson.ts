@@ -1,10 +1,11 @@
+import path from 'path';
+
 import { FigmaData } from '../../contracts/FigmaData';
-
-import { refresh } from './refresh';
-import { write } from './write';
-
 import { ErrorWriteBaseJson } from '../errors/errors';
 import { MsgWriteBaseFile } from '../messages/messages';
+import { refresh } from './refresh';
+import { resolvePathInsideCwd } from './resolvePathInsideCwd';
+import { write } from './write';
 
 /**
  * @description Write base Figma JSON document to disk
@@ -18,6 +19,9 @@ export async function writeBaseJson(
 
   console.log(MsgWriteBaseFile);
 
-  refresh(figmagicFolder);
-  write(`${figmagicFolder}/${figmaData}`, JSON.stringify(data));
+  const resolvedFolder = resolvePathInsideCwd(figmagicFolder);
+  const filePath = resolvePathInsideCwd(path.join(resolvedFolder, figmaData));
+
+  refresh(resolvedFolder);
+  write(filePath, JSON.stringify(data));
 }

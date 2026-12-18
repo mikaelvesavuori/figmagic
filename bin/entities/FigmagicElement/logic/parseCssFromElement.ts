@@ -5,12 +5,12 @@ import { FRAME as Frame } from '../../../contracts/Figma';
 import { FileContents } from '../../../contracts/Files';
 import { Imports, UpdatedCssAndImports } from '../../../contracts/Imports';
 import { Color } from '../../../contracts/Parsing';
-
+import { ErrorParseCssFromElement } from '../../../frameworks/errors/errors';
 import { getFileContents } from './getFileContents';
 import { getBackgroundColor } from './parsers/getBackgroundColor';
 import { getBorderColor } from './parsers/getBorderColor';
-import { PaddingHorizontal, getPaddingX } from './parsers/getPaddingX';
-import { PaddingVertical, getPaddingY } from './parsers/getPaddingY';
+import { getPaddingX, PaddingHorizontal } from './parsers/getPaddingX';
+import { getPaddingY, PaddingVertical } from './parsers/getPaddingY';
 import { getShadow } from './parsers/getShadow';
 import { parseBackgroundColor } from './parsers/parseBackgroundColor';
 import { parseBorderColor } from './parsers/parseBorderColor';
@@ -19,8 +19,6 @@ import { parseBorderWidth } from './parsers/parseBorderWidth';
 import { parseHeight } from './parsers/parseHeight';
 import { parsePadding } from './parsers/parsePadding';
 import { parseShadow } from './parsers/parseShadow';
-
-import { ErrorParseCssFromElement } from '../../../frameworks/errors/errors';
 
 /**
  * @description Parse layout CSS from "element" (Figma component)

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { HttpResponse, http } from 'msw';
 import { resolve } from 'path';
-import { http, HttpResponse } from 'msw';
 
 import { MsgSetMswInterceptedDataFromApi } from '../../bin/frameworks/messages/messages';
 
@@ -72,33 +72,10 @@ export const handlers = [
     },
   ),
   http.get(
-    'https://localhost/v1/files/lkhjtkl34kljf-fg3kj3443.hjt3hjk.net/.kj34jkl34',
-    ({ request }) => {
-      logInterceptedRequest(request);
-      return HttpResponse.error();
-    },
-  ),
-  http.get(
     'https://s3-us-west-2.amazonaws.com/figma-alpha-api/img/0882/9cc7/c4731c8d0df07592cd6f7dc0519bb3bb-asdf',
     ({ request }) => {
       logInterceptedRequest(request);
       return HttpResponse.text(null, { status: 403 });
-    },
-  ),
-  http.get(
-    'https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png',
-    ({ request }) => {
-      logInterceptedRequest(request);
-
-      const imageBuffer = readFileSync(
-        resolve(__dirname, './files/googlelogo_color_272x92dp.png'),
-      );
-      return HttpResponse.arrayBuffer(imageBuffer as any, {
-        headers: {
-          'Content-Length': imageBuffer.byteLength.toString(),
-          'Content-Type': 'image/jpeg',
-        },
-      });
     },
   ),
   http.get(
@@ -108,6 +85,22 @@ export const handlers = [
 
       const imageBuffer = readFileSync(
         resolve(__dirname, './files/Google__G__Logo.svg'),
+      );
+      return HttpResponse.arrayBuffer(imageBuffer as any, {
+        headers: {
+          'Content-Length': imageBuffer.byteLength.toString(),
+          'Content-Type': 'image/svg+xml',
+        },
+      });
+    },
+  ),
+  http.get(
+    'https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png',
+    ({ request }) => {
+      logInterceptedRequest(request);
+
+      const imageBuffer = readFileSync(
+        resolve(__dirname, './files/googlelogo_color_272x92dp.png'),
       );
       return HttpResponse.arrayBuffer(imageBuffer as any, {
         headers: {

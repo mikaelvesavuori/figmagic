@@ -124,10 +124,21 @@ export const ErrorGetFileContents = ErrorMessage(
 export const ErrorGetFileList = ErrorMessage(
   'Missing one or more of required arguments: "imageResponse", "ids" and/or "outputFormatGraphics" when calling getFileList()!',
 );
+export const ErrorGetFileListNoMatchingId = (id: string): string =>
+  ErrorMessage(
+    `No matching element found for graphic with id "${id}" when calling getFileList()!`,
+  );
 export const ErrorGetFiles = ErrorMessage('Error in getFiles()!');
 export const ErrorGetFontColor = ErrorMessage('Error in getFontColor()!');
 export const ErrorGetFromApi = (errorMessage: string) =>
   ErrorMessage(`Error occurred while using the Figma API: "${errorMessage}"`);
+export const ErrorGetFromApiInvalidValues = ErrorMessage(
+  'Provided Figma URL or file key contains invalid characters!',
+);
+export const ErrorGetFromApiNoMatchingVersion = (versionName: string) =>
+  ErrorMessage(
+    `No version found matching "${versionName}". Check the named versions in your Figma document.`,
+  );
 export const ErrorGetFromApiMissingValues = ErrorMessage(
   'Missing one or more of required arguments: "figmaToken", "figmaUrl" when attempting to get data from Figma API!',
 );
@@ -347,6 +358,10 @@ export const ErrorParseBorderWidth = ErrorMessage(
 export const ErrorParseCliArgs = ErrorMessage(
   'No arguments array passed to parseCliArgs()!',
 );
+export const ErrorPathOutsideCwd = (path: string): string =>
+  ErrorMessage(
+    `Refusing to operate outside the current working directory on: "${path}"`,
+  );
 export const ErrorParseCssFromElement = ErrorMessage(
   'Missing one or more of required arguments: "layoutElement", "textElement", "remSize", and/or "outputFormatTokens" when calling parseCssFromElement()!',
 );
@@ -524,6 +539,14 @@ export const ErrorWriteGraphics = ErrorMessage(
 export const ErrorWriteGraphicElementsMap = ErrorMessage(
   'Missing one or more of required arguments "folder", "filePath", and/or "fileContent" when calling writeGraphicElementsMap()!',
 );
+export const ErrorWriteGraphicsDownloadFailed = (
+  file: string,
+  reason: string,
+): string => ErrorMessage(`Failed to download graphic "${file}": ${reason}`);
+export const ErrorWriteGraphicsInvalidFileName = (file: string): string =>
+  ErrorMessage(
+    `Refusing to write graphic outside the output folder, invalid file name: "${file}"`,
+  );
 export const ErrorWriteTokens = ErrorMessage(
   'Less than one token provided to writeTokens()! Make sure you have a page called "Design Tokens" in your Figma document.',
 );

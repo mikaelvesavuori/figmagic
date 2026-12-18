@@ -7,12 +7,6 @@ import {
   PrepStyledComponents,
 } from '../../contracts/PrepFile';
 import { FileContentWithPath } from '../../contracts/Write';
-
-import { loadFile } from './loadFile';
-
-import { sanitizeStringPascalCase } from '../string/sanitizeString';
-import { checkIfVoidElement } from '../system/checkIfVoidElement';
-
 import {
   ErrorPrepFileComponent,
   ErrorPrepFileCss,
@@ -22,6 +16,9 @@ import {
   ErrorPrepFileStyledComponents,
 } from '../errors/errors';
 import { MsgGeneratedFileWarning } from '../messages/messages';
+import { sanitizeStringPascalCase } from '../string/sanitizeString';
+import { checkIfVoidElement } from '../system/checkIfVoidElement';
+import { loadFile } from './loadFile';
 
 /**
  * Prepare component (element) to be written to file

@@ -1,8 +1,6 @@
 import { Config } from '../../../../bin/contracts/Config';
-
-import { processGraphics } from '../../../../bin/usecases/interactors/graphics/processGraphics';
-
 import { loadEnv } from '../../../../bin/frameworks/system/loadEnv';
+import { processGraphics } from '../../../../bin/usecases/interactors/graphics/processGraphics';
 
 import { graphicsPage } from '../../../../testdata/graphicsPage';
 

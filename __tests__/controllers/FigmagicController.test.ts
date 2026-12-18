@@ -1,4 +1,4 @@
-import trash from 'trash';
+import fs from 'fs';
 
 import { FigmagicController } from '../../bin/controllers/FigmagicController';
 
@@ -24,6 +24,6 @@ describe('Success cases', () => {
     );
     expect(RESPONSE).toContain('Figmagic completed operations successfully!');
 
-    await trash([PATH]);
+    fs.rmSync(PATH, { recursive: true, force: true });
   });
 });

@@ -1,14 +1,12 @@
 import { DurationUnit } from '../../../contracts/Config';
 import { FRAME as Frame } from '../../../contracts/Figma';
 import { DurationTokens } from '../../../contracts/Tokens';
-
-import { sanitizeString } from '../../../frameworks/string/sanitizeString';
-
 import {
   ErrorMakeDurationTokensMissingProps,
   ErrorMakeDurationTokensNoChildren,
   ErrorMakeDurationTokensNoFrame,
 } from '../../../frameworks/errors/errors';
+import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 
 /**
  * @description Places all Figma durations into a clean object

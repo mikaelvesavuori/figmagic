@@ -1,6 +1,5 @@
-import { parseTypographyStylingFromElement } from '../../../../bin/entities/FigmagicElement/logic/parseTypographyStylingFromElement';
-
 import { TypographyElement } from '../../../../bin/contracts/TypographyElement';
+import { parseTypographyStylingFromElement } from '../../../../bin/entities/FigmagicElement/logic/parseTypographyStylingFromElement';
 
 import { cssTypographyElement } from '../../../../testdata/elements/cssTypographyElement';
 

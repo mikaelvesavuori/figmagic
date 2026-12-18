@@ -1,13 +1,11 @@
 import { FRAME as Frame } from '../../../contracts/Figma';
 import { DelayTokens } from '../../../contracts/Tokens';
-
-import { sanitizeString } from '../../../frameworks/string/sanitizeString';
-
 import {
   ErrorMakeDelayTokensMissingProps,
   ErrorMakeDelayTokensNoChildren,
   ErrorMakeDelayTokensNoFrame,
 } from '../../../frameworks/errors/errors';
+import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 
 /**
  * @description Places all Figma delays into a clean object

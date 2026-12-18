@@ -1,9 +1,6 @@
 import { FontUnits } from '../../../contracts/Config';
 import { FRAME as Frame } from '../../../contracts/Figma';
 import { FontSizeTokens } from '../../../contracts/Tokens';
-
-import { sanitizeString } from '../../../frameworks/string/sanitizeString';
-
 import {
   ErrorMakeFontSizeTokensMissingProps,
   ErrorMakeFontSizeTokensMissingSize,
@@ -11,6 +8,7 @@ import {
   ErrorMakeFontSizeTokensNoFrame,
   ErrorMakeFontSizeTokensNoSizing,
 } from '../../../frameworks/errors/errors';
+import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 
 /**
  * @description Places all Figma font sizes into a clean object

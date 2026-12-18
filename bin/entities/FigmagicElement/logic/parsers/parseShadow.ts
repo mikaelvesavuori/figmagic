@@ -1,11 +1,9 @@
 import { OutputFormatColors } from '../../../../contracts/Config';
 import { Imports } from '../../../../contracts/Imports';
 import { ParsedElementMetadataInterface } from '../../../../contracts/ParsedElementMetadataInterface';
-
+import { ErrorParseShadow } from '../../../../frameworks/errors/errors';
 import { getTokenMatch } from '../getTokenMatch';
 import { updateParsing } from './updateParsing';
-
-import { ErrorParseShadow } from '../../../../frameworks/errors/errors';
 
 type ShadowParams = {
   shadows: Record<string, string>;

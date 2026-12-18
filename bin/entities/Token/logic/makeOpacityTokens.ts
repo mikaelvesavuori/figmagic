@@ -1,14 +1,12 @@
 import { OpacitiesUnit } from '../../../contracts/Config';
 import { FRAME as Frame } from '../../../contracts/Figma';
 import { OpacityTokens } from '../../../contracts/Tokens';
-
-import { sanitizeString } from '../../../frameworks/string/sanitizeString';
-
 import {
   ErrorMakeOpacityTokensMissingProps,
   ErrorMakeOpacityTokensNoChildren,
   ErrorMakeOpacityTokensNoFrame,
 } from '../../../frameworks/errors/errors';
+import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 
 /**
  * @description Places all Figma opacities scale into a clean object

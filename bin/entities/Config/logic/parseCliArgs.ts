@@ -1,6 +1,7 @@
 import { Config } from '../../../contracts/Config';
 
 import { ErrorParseCliArgs } from '../../../frameworks/errors/errors';
+import { getFigmaDocumentId } from '../../../frameworks/string/getFigmaDocumentId';
 
 interface CliArguments {
   [key: string]: (val: string) => unknown;
@@ -180,8 +181,8 @@ export function parseCliArgs(argsArray: string[]): Config {
       setConfigValue('unitlessPrecision', parseInt(val, 10)),
     '-up': (val: string) =>
       setConfigValue('unitlessPrecision', parseInt(val, 10)),
-    '--url': (val: string) => setConfigValue('url', val),
-    '-u': (val: string) => setConfigValue('url', val),
+    '--url': (val: string) => setConfigValue('url', getFigmaDocumentId(val)),
+    '-u': (val: string) => setConfigValue('url', getFigmaDocumentId(val)),
     '--usePostscriptFontNames': () =>
       setConfigValue('usePostscriptFontNames', true),
     '-ps': () => setConfigValue('usePostscriptFontNames', true),

@@ -1,8 +1,6 @@
 import { Vector } from '../../contracts/Figma';
-
-import { roundNumber } from '../../frameworks/string/roundNumber';
-
 import { ErrorCalculateDegree2Point } from '../../frameworks/errors/errors';
+import { roundNumber } from '../../frameworks/string/roundNumber';
 
 /**
  * Calculate an angle based on 2 coordinates (x, y)

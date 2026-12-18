@@ -1,15 +1,14 @@
 import { OutputFormatColors } from '../../../contracts/Config';
 import { FRAME as Frame } from '../../../contracts/Figma';
 import { ColorTokens, Tokens } from '../../../contracts/Tokens';
-import { createLinearGradientString } from '../../../frameworks/string/createLinearGradientString';
-import { createRadialGradientString } from '../../../frameworks/string/createRadialGradientString';
-import { createSolidColorString } from '../../../frameworks/string/createSolidColorString';
-import { sanitizeString } from '../../../frameworks/string/sanitizeString';
-
 import {
   ErrorMakeColorTokensNoChildren,
   ErrorMakeColorTokensNoFrame,
 } from '../../../frameworks/errors/errors';
+import { createLinearGradientString } from '../../../frameworks/string/createLinearGradientString';
+import { createRadialGradientString } from '../../../frameworks/string/createRadialGradientString';
+import { createSolidColorString } from '../../../frameworks/string/createSolidColorString';
+import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 
 /**
  * @description Places all Figma color frames into a clean object

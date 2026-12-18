@@ -3,7 +3,11 @@ import { FRAME as Frame } from '../../contracts/Figma';
 import { ProcessedToken } from '../../contracts/ProcessedToken';
 import { TokenOperations } from '../../contracts/Tokens';
 import { WriteOperation } from '../../contracts/Write';
-
+import {
+  ErrorExtractTokens,
+  ErrorExtractTokensNoConfig,
+} from '../../frameworks/errors/errors';
+import { ignoreElementsKeywords } from '../../frameworks/system/ignoreElementsKeywords';
 import { makeBorderWidthTokens } from './logic/makeBorderWidthTokens';
 import { makeColorTokens } from './logic/makeColorTokens';
 import { makeDelayTokens } from './logic/makeDelayTokens';
@@ -20,12 +24,6 @@ import { makeRadiusTokens } from './logic/makeRadiusTokens';
 import { makeShadowTokens } from './logic/makeShadowTokens';
 import { makeSpacingTokens } from './logic/makeSpacingTokens';
 import { makeZindexTokens } from './logic/makeZindexTokens';
-
-import {
-  ErrorExtractTokens,
-  ErrorExtractTokensNoConfig,
-} from '../../frameworks/errors/errors';
-import { ignoreElementsKeywords } from '../../frameworks/system/ignoreElementsKeywords';
 
 export const makeToken = (
   token: Frame,
@@ -206,6 +204,18 @@ class Token {
       name: tokenName,
       format: this.config.outputFormatTokens,
       overwrite: this.config.overwrite,
+      ...(this.config.outputDataTypeToken === 'enum'
+        ? {
+            metadata: {
+              dataType: 'enum' as const,
+              html: ' ',
+              element: ' ',
+              extraProps: ' ',
+              text: ' ',
+              imports: [],
+            },
+          }
+        : {}),
     };
   };
 

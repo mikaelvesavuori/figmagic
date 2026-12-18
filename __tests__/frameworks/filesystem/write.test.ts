@@ -1,5 +1,4 @@
 import fs from 'fs';
-import trash from 'trash';
 
 import { write } from '../../../bin/frameworks/filesystem/write';
 
@@ -19,6 +18,6 @@ describe('Success cases', () => {
     const DISK_CONTENTS = fs.readFileSync(FILE_PATH, { encoding: 'utf-8' });
     expect(DISK_CONTENTS).toBe(FILE_CONTENT);
 
-    await trash(FILE_PATH);
+    fs.rmSync(FILE_PATH, { recursive: true, force: true });
   });
 });

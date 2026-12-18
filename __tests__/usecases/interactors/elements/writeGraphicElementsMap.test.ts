@@ -1,5 +1,4 @@
 import fs from 'fs';
-import trash from 'trash';
 
 import { writeGraphicElementsMap } from '../../../../bin/usecases/interactors/elements/writeGraphicElementsMap';
 
@@ -27,6 +26,6 @@ export const Graphics = {
     const FILE_EXISTS = fs.existsSync(FILE_PATH);
     expect(FILE_EXISTS).toBe(true);
 
-    await trash(FOLDER);
+    fs.rmSync(FOLDER, { recursive: true, force: true });
   });
 });

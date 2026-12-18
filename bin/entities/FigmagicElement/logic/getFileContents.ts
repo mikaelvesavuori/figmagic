@@ -1,10 +1,7 @@
 import * as path from 'path';
-
-import { sliceOutObjectFromFile } from './sliceOutObjectFromFile';
-
 import { JsonFileData } from '../../../contracts/Files';
-
 import { ErrorGetFileContents } from '../../../frameworks/errors/errors';
+import { sliceOutObjectFromFile } from './sliceOutObjectFromFile';
 
 /**
  * @description Get contents of local file as a JSON object

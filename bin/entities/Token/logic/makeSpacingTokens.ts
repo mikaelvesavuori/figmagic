@@ -1,15 +1,13 @@
 import { SpacingUnit } from '../../../contracts/Config';
 import { FRAME as Frame } from '../../../contracts/Figma';
 import { SpacingTokens } from '../../../contracts/Tokens';
-
-import { normalizeUnits } from '../../../frameworks/string/normalizeUnits';
-import { sanitizeString } from '../../../frameworks/string/sanitizeString';
-
 import {
   ErrorMakeSpacingTokensNoChildren,
   ErrorMakeSpacingTokensNoFrame,
   ErrorMakeSpacingTokensNoUnits,
 } from '../../../frameworks/errors/errors';
+import { normalizeUnits } from '../../../frameworks/string/normalizeUnits';
+import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 
 /**
  * @description Places all Figma spacings into a clean object

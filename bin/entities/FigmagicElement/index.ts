@@ -5,12 +5,10 @@ import { FRAME as Frame } from '../../contracts/Figma';
 import { FigmaElement } from '../../contracts/FigmaElement';
 import { Imports, UpdatedCssAndImports } from '../../contracts/Imports';
 import { TypographyElement } from '../../contracts/TypographyElement';
-
+import { MsgProcessElementsCreatingElement } from '../../frameworks/messages/messages';
 import { parseCssFromElement } from './logic/parseCssFromElement';
 import { parseTypographyStylingFromElement } from './logic/parseTypographyStylingFromElement';
 import { processNestedCss } from './logic/processNestedCss';
-
-import { MsgProcessElementsCreatingElement } from '../../frameworks/messages/messages';
 
 /**
  * @description Factory function to create Figmagic element

@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import trash from 'trash';
 
 import { baseConfig } from '../../../../bin/entities/Config/baseConfig';
 
@@ -31,7 +30,7 @@ describe('Success cases', () => {
     writeElements(elements as any, config);
     const FILE_EXISTS = fs.existsSync(TEMP_FOLDER);
     expect(FILE_EXISTS).toBeTruthy();
-    await trash(TEMP_FOLDER);
+    fs.rmSync(TEMP_FOLDER, { recursive: true, force: true });
   });
 
   test('It should skip writing React files', async () => {
@@ -42,7 +41,7 @@ describe('Success cases', () => {
       path.join(TEMP_FOLDER, 'Microcopy', 'Microcopy.tsx'),
     );
     expect(FILE_EXISTS).toBeFalsy();
-    await trash(TEMP_FOLDER);
+    fs.rmSync(TEMP_FOLDER, { recursive: true, force: true });
   });
 
   test('It should skip writing Styled Components files', async () => {
@@ -53,7 +52,7 @@ describe('Success cases', () => {
       path.join(TEMP_FOLDER, 'Microcopy', 'MicrocopyStyled.tsx'),
     );
     expect(FILE_EXISTS).toBeFalsy();
-    await trash(TEMP_FOLDER);
+    fs.rmSync(TEMP_FOLDER, { recursive: true, force: true });
   });
 
   test('It should skip writing CSS files', async () => {
@@ -64,7 +63,7 @@ describe('Success cases', () => {
       path.join(TEMP_FOLDER, 'Microcopy', 'MicrocopyCss.ts'),
     );
     expect(FILE_EXISTS).toBeFalsy();
-    await trash(TEMP_FOLDER);
+    fs.rmSync(TEMP_FOLDER, { recursive: true, force: true });
   });
 
   test('It should skip writing Storybook files', async () => {
@@ -75,7 +74,7 @@ describe('Success cases', () => {
       path.join(TEMP_FOLDER, 'Microcopy', 'Microcopy.stories.js'),
     );
     expect(FILE_EXISTS).toBeFalsy();
-    await trash(TEMP_FOLDER);
+    fs.rmSync(TEMP_FOLDER, { recursive: true, force: true });
   });
 
   test('It should skip writing description files', async () => {
@@ -86,6 +85,6 @@ describe('Success cases', () => {
       path.join(TEMP_FOLDER, 'Microcopy', 'Microcopy.description.md'),
     );
     expect(FILE_EXISTS).toBeFalsy();
-    await trash(TEMP_FOLDER);
+    fs.rmSync(TEMP_FOLDER, { recursive: true, force: true });
   });
 });

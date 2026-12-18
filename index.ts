@@ -60,7 +60,10 @@ async function main(): Promise<void> {
       await FigmagicController(config, data);
     }
   } catch (error: any) {
-    console.error(`${colors.FgRed}${error.message}`);
+    console.error(
+      `${colors.FgRed}${error?.message || String(error) || 'Unknown error'}`,
+    );
+    process.exitCode = 1;
   }
 }
 

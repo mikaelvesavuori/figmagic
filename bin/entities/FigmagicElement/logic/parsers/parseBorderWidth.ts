@@ -1,11 +1,9 @@
 import { OutputFormatColors } from '../../../../contracts/Config';
 import { Imports } from '../../../../contracts/Imports';
 import { ParsedElementMetadataInterface } from '../../../../contracts/ParsedElementMetadataInterface';
-
+import { ErrorParseBorderWidth } from '../../../../frameworks/errors/errors';
 import { getTokenMatch } from '../getTokenMatch';
 import { updateParsing } from './updateParsing';
-
-import { ErrorParseBorderWidth } from '../../../../frameworks/errors/errors';
 
 type BorderWidthParams = {
   borderWidths: Record<string, string | number>;

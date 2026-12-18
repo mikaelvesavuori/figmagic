@@ -1,8 +1,6 @@
 import { WriteOperation } from '../../../contracts/Write';
-
-import { writeFile } from '../../../frameworks/filesystem/writeFile';
-
 import { ErrorWriteTokens } from '../../../frameworks/errors/errors';
+import { writeFile } from '../../../frameworks/filesystem/writeFile';
 
 /**
  * @description Write processed tokens to file

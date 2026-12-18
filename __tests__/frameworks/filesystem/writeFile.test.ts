@@ -1,5 +1,4 @@
 import fs from 'fs';
-import trash from 'trash';
 
 import { WriteOperation } from '../../../bin/contracts/Write';
 
@@ -76,7 +75,7 @@ describe('Failure cases', () => {
     };
 
     expect(() => writeFile(writeOp)).toThrowError();
-    await trash(`${__dirname}/${name}`);
+    fs.rmSync(`${__dirname}/${name}`, { recursive: true, force: true });
   });
 });
 
@@ -114,7 +113,7 @@ describe('Success cases', () => {
 
       const fileContent = fs.readFileSync(file, { encoding: 'utf-8' });
       expect(fileContent).toBe(`"{\\"something\\":1234}"`);
-      await trash(file);
+      fs.rmSync(file, { recursive: true, force: true });
     });
   });
 
@@ -154,7 +153,7 @@ describe('Success cases', () => {
         `const __test-writefile-token = "{\\"something\\":1234}"`,
       );
       expect(includesContent).toBe(true);
-      await trash(file);
+      fs.rmSync(file, { recursive: true, force: true });
     });
   });
 });

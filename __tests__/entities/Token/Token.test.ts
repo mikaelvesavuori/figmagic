@@ -1,9 +1,7 @@
 import * as path from 'path';
-
+import { FRAME as Frame } from '../../../bin/contracts/Figma';
 import { makeConfiguration } from '../../../bin/entities/Config/index';
 import { makeToken } from '../../../bin/entities/Token/index';
-
-import { FRAME as Frame } from '../../../bin/contracts/Figma';
 
 import { designTokensPage } from '../../../testdata/designTokensPage';
 

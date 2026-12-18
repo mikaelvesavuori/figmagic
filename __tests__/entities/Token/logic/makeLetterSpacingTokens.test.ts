@@ -1,10 +1,10 @@
 import { makeLetterSpacingTokens } from '../../../../bin/entities/Token/logic/makeLetterSpacingTokens';
 
 import {
-  letterSpacingUndefined,
   letterSpacingsFrame,
   letterSpacingsFrameNoLetterSpacing,
   letterSpacingsFrameNoStyle,
+  letterSpacingUndefined,
   mockedLetterSpacingFrame,
 } from '../../../../testdata/frames/letterSpacingsFrame';
 

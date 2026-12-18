@@ -3,7 +3,7 @@ import {
   GetFileDataOperation,
   WriteOperation,
 } from '../../contracts/Write';
-
+import { ErrorPrepareWrite, ErrorWriteFile } from '../errors/errors';
 import { getFileContentAndPath } from '../filesystem/getFileContentAndPath';
 import {
   getElement,
@@ -11,8 +11,6 @@ import {
   getImports,
   getText,
 } from './getDataHelpers';
-
-import { ErrorPrepareWrite, ErrorWriteFile } from '../errors/errors';
 
 /**
  * @description Controller that starts the prepping/formatting of the file(s)

@@ -1,9 +1,7 @@
 import { OutputFormatColors } from '../../contracts/Config';
 import { Paint } from '../../contracts/Figma';
-
-import { roundColorValue } from '../../frameworks/string/roundColorValue';
-
 import { ErrorCreateSolidColorString } from '../../frameworks/errors/errors';
+import { roundColorValue } from '../../frameworks/string/roundColorValue';
 import { convertRgbaToHex } from './convertRgbaToHex';
 
 /**

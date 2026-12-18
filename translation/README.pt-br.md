@@ -10,10 +10,6 @@
 
 [![CodeScene System Mastery](https://codescene.io/projects/8364/status-badges/system-mastery)](https://codescene.io/projects/8364)
 
-[![codecov](https://codecov.io/gh/mikaelvesavuori/figmagic/branch/master/graph/badge.svg)](https://codecov.io/gh/mikaelvesavuori/figmagic)
-
-[![Maintainability](https://api.codeclimate.com/v1/badges/1a609622737c6c48225c/maintainability)](https://codeclimate.com/github/mikaelvesavuori/figmagic/maintainability)
-
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 
 [![All Contributors](https://img.shields.io/badge/all_contributors-7-orange.svg?style=flat-square)](#contributors-)
@@ -154,6 +150,13 @@ Primeiro de tudo, pegue o seu token da API e sua URL do Figma:
 
 - Pegue o seu arquivo ID clicando com o botão direito na sua aba do Figma dentro do app e clique em `Copiar Link`—o primeiro, long junk-looking bit is the ID.
 - Para mais sobre chaves de API, [vá para a documentação para desenvolvedores do Figma](https://www.figma.com/developers/docs).
+
+Uma nota sobre tokens de acesso pessoal (PATs):
+
+- Novos PATs podem ter no máximo 90 dias de validade, então planeje rotacionar o seu token.
+- Crie o token com os escopos granulares `file_content:read` (obrigatório) e, se você usa `--versionName`, também `file_versions:read`. O escopo legado `files:read` ainda funciona, mas está descontinuado.
+- Os limites de requisição (em vigor desde 17 de novembro de 2025) se aplicam por camada de endpoint: `GET file` e `GET images` são Tier 1 (cerca de 6–20 requisições por mês para assentos View/Collab, 10–20 por minuto para assentos Dev/Full); `GET file versions` é Tier 2. Com um assento View, a cota da API pode acabar rapidamente — use `recompileLocal: true` para trabalhar a partir do dump local em vez de buscar de novo.
+- Se você receber um `429`, o Figmagic tenta algumas vezes automaticamente; se persistir, verifique o seu tipo de assento e o cabeçalho `Retry-After`.
 
 Pass in your Figma API token and Figma URL by either:
 

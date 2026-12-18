@@ -43,6 +43,22 @@ describe('Success cases', () => {
     ]);
   });
 
+  test('It should strip dangerous characters and path traversal segments from file names', () => {
+    const maliciousIds = [
+      { id: '2710:7', name: '../../../../etc/passwd' },
+      { id: '2710:5', name: 'Close' },
+    ];
+    const result = getFileList(
+      processGraphicsTestData as ApiResponse,
+      maliciousIds,
+      'svg',
+    );
+    expect(result[0].file).toBe('etc/passwd.svg');
+    for (const entry of result) {
+      expect(entry.file).not.toContain('..');
+    }
+  });
+
   test('It should generate file list for JPG, when given valid input', () => {
     expect(getFileList(processGraphicsTestData, graphicsIds, 'jpg')).toEqual([
       {

@@ -1,14 +1,12 @@
 import { FigmaResponse } from '../../contracts/FigmaData';
-
-import { getDataLocal } from './getDataLocal';
-import { getDataRemote } from './getDataRemote';
-
 import {
   ErrorGetData,
   ErrorGetDataFailedLocalAndRemote,
   ErrorGetDataNoData,
   ErrorGetDataNoTokenOrUrl,
 } from '../errors/errors';
+import { getDataLocal } from './getDataLocal';
+import { getDataRemote } from './getDataRemote';
 
 /**
  * @description Helper/orchestrator to get data locally or from Figma (remote)

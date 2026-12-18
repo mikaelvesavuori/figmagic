@@ -1,5 +1,4 @@
 import fs from 'fs';
-import trash from 'trash';
 
 import { baseConfig } from '../../../../bin/entities/Config/baseConfig';
 
@@ -58,7 +57,7 @@ describe('Success cases', () => {
     writeTokens(TOKENS);
     const FILE_EXISTS = fs.existsSync(`${TEMP_FOLDER_MJS}/${TEMP_FILE}.mjs`);
     expect(FILE_EXISTS).toBe(true);
-    await trash(TEMP_FOLDER_MJS);
+    fs.rmSync(TEMP_FOLDER_MJS, { recursive: true, force: true });
   });
 
   test('It should write tokens (JS) if passed a valid set of write operations', async () => {
@@ -96,6 +95,6 @@ describe('Success cases', () => {
     writeTokens(TOKENS);
     const FILE_EXISTS = fs.existsSync(`${TEMP_FOLDER_JS}/${TEMP_FILE}.js`);
     expect(FILE_EXISTS).toBe(true);
-    await trash(TEMP_FOLDER_JS);
+    fs.rmSync(TEMP_FOLDER_JS, { recursive: true, force: true });
   });
 });

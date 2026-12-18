@@ -1,8 +1,6 @@
 import { GradientStop, Paint } from '../../contracts/Figma';
-
-import { roundColorValue } from '../../frameworks/string/roundColorValue';
-
 import { ErrorCreateRadialGradientString } from '../../frameworks/errors/errors';
+import { roundColorValue } from '../../frameworks/string/roundColorValue';
 /**
  * @description Create an RGBA-based CSS radial gradient string
  */

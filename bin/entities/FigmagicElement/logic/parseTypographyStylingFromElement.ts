@@ -6,16 +6,13 @@ import { Imports, UpdatedCssAndImports } from '../../../contracts/Imports';
 import { Color, FileOutput } from '../../../contracts/Parsing';
 import { TokenMatchRaw } from '../../../contracts/TokenMatch';
 import { TypographyElement } from '../../../contracts/TypographyElement';
-
-import { getFileContents } from './getFileContents';
-import { getTokenMatch } from './getTokenMatch';
-
-import { roundColorValue } from '../../../frameworks/string/roundColorValue';
-
 import {
   ErrorGetFontColor,
   ErrorParseTypographyStylingFromElement,
 } from '../../../frameworks/errors/errors';
+import { roundColorValue } from '../../../frameworks/string/roundColorValue';
+import { getFileContents } from './getFileContents';
+import { getTokenMatch } from './getTokenMatch';
 
 /**
  * @description Parse typography CSS from "element" (Figma component)

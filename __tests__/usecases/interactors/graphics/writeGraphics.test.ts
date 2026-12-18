@@ -1,5 +1,4 @@
 import fs from 'fs';
-import trash from 'trash';
 
 import { baseConfig } from '../../../../bin/entities/Config/baseConfig';
 
@@ -41,5 +40,5 @@ describe('Success cases', () => {
 });
 
 afterAll(async () => {
-  await trash(TEMP_FOLDER);
+  fs.rmSync(TEMP_FOLDER, { recursive: true, force: true });
 });

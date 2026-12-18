@@ -1,10 +1,9 @@
 import * as path from 'path';
 
 import { FigmaResponse } from '../../contracts/FigmaData';
-
-import { loadFile } from '../filesystem/loadFile';
-
 import { ErrorGetDataLocal } from '../errors/errors';
+import { loadFile } from '../filesystem/loadFile';
+import { resolvePathInsideCwd } from '../filesystem/resolvePathInsideCwd';
 import { MsgSetDataFromLocal } from '../messages/messages';
 
 /**
@@ -16,7 +15,6 @@ export function getDataLocal(
 ): FigmaResponse {
   if (!figmagicFolder || !figmaData) throw Error(ErrorGetDataLocal);
   console.log(MsgSetDataFromLocal);
-  return loadFile(
-    path.join(`${figmagicFolder}`, `${figmaData}`),
-  ) as FigmaResponse;
+  const filePath = resolvePathInsideCwd(path.join(figmagicFolder, figmaData));
+  return loadFile(filePath) as FigmaResponse;
 }

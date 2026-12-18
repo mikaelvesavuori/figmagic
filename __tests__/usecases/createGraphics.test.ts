@@ -1,9 +1,6 @@
 import fs from 'fs';
-import trash from 'trash';
-
-import { createGraphics } from '../../bin/usecases/createGraphics';
-
 import { loadEnv } from '../../bin/frameworks/system/loadEnv';
+import { createGraphics } from '../../bin/usecases/createGraphics';
 
 import figmaTestResponse from '../../testdata/figma.json';
 import { testConfig } from '../../testdata/testConfig';
@@ -29,7 +26,7 @@ describe('Failure cases', () => {
     CONFIG.outputFolderGraphics = '__test-graphics__';
     // @ts-ignore
     await expect(createGraphics(CONFIG, DATA)).rejects.toThrowError();
-    await trash(CONFIG.outputFolderGraphics);
+    fs.rmSync(CONFIG.outputFolderGraphics, { recursive: true, force: true });
   });
 });
 
@@ -47,6 +44,6 @@ describe('Success cases', () => {
     await createGraphics(CONFIG, DATA);
     const FILE_EXISTS = fs.existsSync(CONFIG.outputFolderGraphics);
     expect(FILE_EXISTS).toBeTruthy();
-    await trash(CONFIG.outputFolderGraphics);
+    fs.rmSync(CONFIG.outputFolderGraphics, { recursive: true, force: true });
   });
 });

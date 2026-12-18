@@ -1,12 +1,8 @@
 import fs from 'fs';
-import trash from 'trash';
-
-import { createElements } from '../../bin/usecases/createElements';
-
 import { loadEnv } from '../../bin/frameworks/system/loadEnv';
-
-import { figmaCompleteCleaned } from '../../testdata/figma-complete-cleaned';
+import { createElements } from '../../bin/usecases/createElements';
 import figmaTestResponse from '../../testdata/figma.json';
+import { figmaCompleteCleaned } from '../../testdata/figma-complete-cleaned';
 import { testConfig } from '../../testdata/testConfig';
 
 loadEnv();
@@ -43,7 +39,7 @@ describe('Success cases', () => {
     await createElements(CONFIG, DATA);
     const FILE_EXISTS = fs.existsSync(CONFIG.outputFolderElements);
     expect(FILE_EXISTS).toBeTruthy();
-    await trash(CONFIG.outputFolderElements);
+    fs.rmSync(CONFIG.outputFolderElements, { recursive: true, force: true });
   });
 
   test.skip('It should write graphic elements and check that graphic elements map file exists', async () => {
@@ -71,6 +67,6 @@ describe('Success cases', () => {
       `${CONFIG.outputFolderElements}/Graphics/index.tsx`,
     );
     expect(FILE_EXISTS).toBeTruthy();
-    await trash(CONFIG.outputFolderElements);
+    fs.rmSync(CONFIG.outputFolderElements, { recursive: true, force: true });
   });
 });

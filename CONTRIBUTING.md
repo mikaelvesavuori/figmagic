@@ -44,7 +44,7 @@ import {
 - **Always mock your requests**. This is a good way to test your code without having to actually make a request to the API and avoid dependance on a realtime response.
 - Place mock data in the `__tests__/mocks/` folder.
 - Mocked requests are defined in the `__tests__/mocks/handlers.ts` file, using the [msw](https://mswjs.io/) api.
-- For local development purposes, mocking can be enabled / disabled in the `jest.env.js` file changing the `IS_MOCK_ENABLED` environment variable, disabling it will make the tests run against the real API.
+- For local development purposes, mocking can be enabled / disabled in the `vitest.config.ts` file changing the `IS_MOCK_ENABLED` environment variable, disabling it will make the tests run against the real API.
 
 ### Error handling
 

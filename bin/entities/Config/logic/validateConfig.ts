@@ -61,6 +61,8 @@ export function validateConfig(config: Config): boolean {
 
   return true;
 }
+
+import { resolvePathInsideCwd } from '../../../frameworks/filesystem/resolvePathInsideCwd';
 import {
   validBorderWidthUnitList,
   validDurationUnitList,
@@ -121,13 +123,22 @@ const validateOpacitiesUnit = (unit: string): boolean => {
   throw Error(ErrorValidateConfigOpacitiesUnit);
 };
 
+const isSafeRelativePath = (path: string): boolean => {
+  try {
+    resolvePathInsideCwd(path);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 const validateFileName = (filename: string): boolean => {
-  if (filename) return true;
+  if (filename && isSafeRelativePath(filename)) return true;
   throw Error(ErrorValidateConfigFileName);
 };
 
 const validateFolderName = (filename: string): boolean => {
-  if (filename) return true;
+  if (filename && filename !== '.' && isSafeRelativePath(filename)) return true;
   throw Error(ErrorValidateConfigFolderName);
 };
 

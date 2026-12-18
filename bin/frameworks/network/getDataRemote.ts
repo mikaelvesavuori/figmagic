@@ -1,9 +1,7 @@
-import { getFromApi } from './getFromApi';
-
 import { FigmaResponse } from '../../contracts/FigmaData';
-
 import { ErrorGetData, ErrorGetDataNoTokenOrUrl } from '../errors/errors';
 import { MsgSetDataFromApi } from '../messages/messages';
+import { getFromApi } from './getFromApi';
 
 /**
  * @description Helper to get Figma data from their API

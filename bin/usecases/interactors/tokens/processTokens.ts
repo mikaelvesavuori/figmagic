@@ -1,13 +1,10 @@
-import { WriteOperation } from '../../../contracts/Write';
-import { makeToken } from '../../../entities/Token/index';
-
 import { Config } from '../../../contracts/Config';
 import { FRAME as Frame } from '../../../contracts/Figma';
-
+import { WriteOperation } from '../../../contracts/Write';
+import { makeToken } from '../../../entities/Token/index';
+import { ErrorWriteTokensNoSettings } from '../../../frameworks/errors/errors';
 import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 import { acceptedTokenTypes } from '../../../frameworks/system/acceptedTokenTypes';
-
-import { ErrorWriteTokensNoSettings } from '../../../frameworks/errors/errors';
 
 /**
  * @description Process tokens (before writing them to file; handled in another function)

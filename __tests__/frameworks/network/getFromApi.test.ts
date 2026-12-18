@@ -21,7 +21,7 @@ describe('Failure cases', () => {
   });
 
   test('It should not find data, given a token but invalid URL', async () => {
-    expect(
+    await expect(
       getFromApi(
         'some-token-here',
         'https://lkhjtkl34kljf-fg3kj3443.hjt3hjk.net/.kj34jkl34',

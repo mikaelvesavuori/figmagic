@@ -1,15 +1,13 @@
 import { ShadowUnit } from '../../../contracts/Config';
 import { FRAME as Frame } from '../../../contracts/Figma';
 import { ShadowTokens } from '../../../contracts/Tokens';
-
-import { roundColorValue } from '../../../frameworks/string/roundColorValue';
-import { sanitizeString } from '../../../frameworks/string/sanitizeString';
-
 import {
   ErrorMakeShadowTokensMissingProps,
   ErrorMakeShadowTokensNoChildren,
   ErrorMakeShadowTokensNoFrame,
 } from '../../../frameworks/errors/errors';
+import { roundColorValue } from '../../../frameworks/string/roundColorValue';
+import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 
 /**
  * @description Places all Figma shadows into a clean object

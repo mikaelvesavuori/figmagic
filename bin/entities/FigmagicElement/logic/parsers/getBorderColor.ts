@@ -1,8 +1,6 @@
 import { FRAME as Frame } from '../../../../contracts/Figma';
-
-import { roundColorValue } from '../../../../frameworks/string/roundColorValue';
-
 import { ErrorGetBorderColor } from '../../../../frameworks/errors/errors';
+import { roundColorValue } from '../../../../frameworks/string/roundColorValue';
 
 export function getBorderColor(element: Frame): string | null {
   if (!element) throw Error(ErrorGetBorderColor);

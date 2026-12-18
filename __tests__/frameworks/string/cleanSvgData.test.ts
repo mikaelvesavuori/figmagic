@@ -1,6 +1,5 @@
-import { svgData } from '../../../testdata/svg/svg';
-
 import { cleanSvgData } from '../../../bin/frameworks/string/cleanSvgData';
+import { svgData } from '../../../testdata/svg/svg';
 
 describe('Failure cases', () => {
   test('It should throw an error if no argument is provided', () => {

@@ -1,10 +1,8 @@
 import { OutputFormatColors } from '../../../../contracts/Config';
 import { FRAME as Frame, Paint } from '../../../../contracts/Figma';
-
+import { ErrorGetBackgroundColor } from '../../../../frameworks/errors/errors';
 import { createLinearGradientString } from '../../../../frameworks/string/createLinearGradientString';
 import { createSolidColorString } from '../../../../frameworks/string/createSolidColorString';
-
-import { ErrorGetBackgroundColor } from '../../../../frameworks/errors/errors';
 
 export function getBackgroundColor(
   element: Frame,

@@ -1,14 +1,12 @@
 import { FRAME as Frame } from '../../../contracts/Figma';
 import { FontWeightTokens } from '../../../contracts/Tokens';
-
-import { sanitizeString } from '../../../frameworks/string/sanitizeString';
-
 import {
   ErrorMakeFontWeightTokensMissingProps,
   ErrorMakeFontWeightTokensMissingWeight,
   ErrorMakeFontWeightTokensNoChildren,
   ErrorMakeFontWeightTokensNoFrame,
 } from '../../../frameworks/errors/errors';
+import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 
 /**
  * @description Places all Figma font weights into a clean object

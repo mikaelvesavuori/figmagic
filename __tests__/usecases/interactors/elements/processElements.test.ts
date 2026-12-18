@@ -1,6 +1,5 @@
-import { baseConfig } from '../../../../bin/entities/Config/baseConfig';
-
 import { FRAME as Frame } from '../../../../bin/contracts/Figma';
+import { baseConfig } from '../../../../bin/entities/Config/baseConfig';
 
 import { processElements } from '../../../../bin/usecases/interactors/elements/processElements';
 

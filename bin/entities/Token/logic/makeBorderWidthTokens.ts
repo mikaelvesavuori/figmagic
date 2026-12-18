@@ -1,14 +1,12 @@
 import { BorderWidthUnit } from '../../../contracts/Config';
 import { FRAME as Frame } from '../../../contracts/Figma';
 import { BorderWidthTokens } from '../../../contracts/Tokens';
-
-import { sanitizeString } from '../../../frameworks/string/sanitizeString';
-
 import {
   ErrorMakeBorderWidthTokensMissingProps,
   ErrorMakeBorderWidthTokensNoChildren,
   ErrorMakeBorderWidthTokensNoFrame,
 } from '../../../frameworks/errors/errors';
+import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 
 /**
  * @description Places all Figma border widths into a clean object

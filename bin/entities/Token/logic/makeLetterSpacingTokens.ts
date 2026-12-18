@@ -1,14 +1,12 @@
 import { LetterSpacingUnit } from '../../../contracts/Config';
 import { FRAME as Frame } from '../../../contracts/Figma';
 import { LetterSpacingTokens } from '../../../contracts/Tokens';
-
-import { sanitizeString } from '../../../frameworks/string/sanitizeString';
-
 import {
   ErrorMakeLetterSpacingTokensMissingProps,
   ErrorMakeLetterSpacingTokensNoChildren,
   ErrorMakeLetterSpacingTokensNoFrame,
 } from '../../../frameworks/errors/errors';
+import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 
 /**
  * @description Places all Figma letter spacings into a clean object

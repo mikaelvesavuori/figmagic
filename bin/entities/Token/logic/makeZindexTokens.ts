@@ -1,13 +1,11 @@
 import { FRAME as Frame } from '../../../contracts/Figma';
 import { ZindexTokens } from '../../../contracts/Tokens';
-
-import { sanitizeString } from '../../../frameworks/string/sanitizeString';
-
 import {
   ErrorMakeZindexTokensMissingProps,
   ErrorMakeZindexTokensNoChildren,
   ErrorMakeZindexTokensNoFrame,
 } from '../../../frameworks/errors/errors';
+import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 
 /**
  * @description Places all Figma Z indices into a clean object

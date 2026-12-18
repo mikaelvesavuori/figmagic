@@ -1,14 +1,12 @@
 import { FRAME as Frame } from '../../../contracts/Figma';
 import { FontTokens } from '../../../contracts/Tokens';
-
-import { sanitizeString } from '../../../frameworks/string/sanitizeString';
-
 import {
   ErrorMakeFontTokensMissingProps,
   ErrorMakeFontTokensNoChildren,
   ErrorMakeFontTokensNoFrame,
   ErrorMakeLiteralFontTokensMissingProps,
 } from '../../../frameworks/errors/errors';
+import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 
 /**
  * @description Places all Figma fonts into a clean object

@@ -1,10 +1,6 @@
 import { LineHeightUnit } from '../../../contracts/Config';
 import { FRAME as Frame } from '../../../contracts/Figma';
 import { LineHeightTokens } from '../../../contracts/Tokens';
-
-import { normalizeUnits } from '../../../frameworks/string/normalizeUnits';
-import { sanitizeString } from '../../../frameworks/string/sanitizeString';
-
 import {
   ErrorMakeLineHeightTokensMissingProps,
   ErrorMakeLineHeightTokensNoChildren,
@@ -12,6 +8,8 @@ import {
   ErrorMakeLineHeightTokensNoName,
   ErrorMakeLineHeightTokensNoStyle,
 } from '../../../frameworks/errors/errors';
+import { normalizeUnits } from '../../../frameworks/string/normalizeUnits';
+import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 
 /**
  * @description Places all Figma line heights into a clean object

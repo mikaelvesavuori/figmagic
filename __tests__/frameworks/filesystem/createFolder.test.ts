@@ -1,9 +1,6 @@
 import fs from 'fs';
-import trash from 'trash';
-
-import { createFolder } from '../../../bin/frameworks/filesystem/createFolder';
-
 import { ErrorCreateFolder } from '../../../bin/frameworks/errors/errors';
+import { createFolder } from '../../../bin/frameworks/filesystem/createFolder';
 
 describe('Failure cases', () => {
   test('It should throw an error if no argument is provided', () => {
@@ -20,7 +17,7 @@ describe('Success cases', () => {
     createFolder(PATH);
     const FILE_EXISTS = fs.existsSync(PATH);
     expect(FILE_EXISTS).toBe(true);
-    await trash(PATH);
+    fs.rmSync(PATH, { recursive: true, force: true });
   });
 
   test('It should be able to successfully work if folder exists', async () => {
@@ -31,6 +28,6 @@ describe('Success cases', () => {
     createFolder(PATH);
     const FILE_EXISTS = fs.existsSync(PATH);
     expect(FILE_EXISTS).toBe(true);
-    await trash(PATH);
+    fs.rmSync(PATH, { recursive: true, force: true });
   });
 });

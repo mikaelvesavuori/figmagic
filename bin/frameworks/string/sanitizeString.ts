@@ -47,10 +47,11 @@ export function sanitizeString(str: string, camelize = true): string {
  * The string is output in pascal case format.
  */
 export function sanitizeStringPascalCase(str: string): string {
-  const regexNonMatch = /[^a-zA-Z0-9\/\\]+/g;
-  const regexMatch = /[a-zA-Z0-9\/\\]+/g;
+  const regexNonMatch = /[^a-zA-Z0-9\/]+/g;
+  const regexMatch = /[a-zA-Z0-9\/]+/g;
 
   return str
+    .replace(/\\/g, '/')
     .replace(/[A-Z]+/g, (word) => ' ' + word)
     .replace(regexNonMatch, ' ')
     .trim()

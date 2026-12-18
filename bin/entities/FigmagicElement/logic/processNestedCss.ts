@@ -1,11 +1,9 @@
+import { ErrorProcessNestedCss } from '../../../frameworks/errors/errors';
+import { checkIfStringOnlyContainsReturnsOrSpaces } from '../../../frameworks/string/checkIfStringOnlyContainsReturnsOrSpaces';
 import { cleanArrays } from './cleanArrays';
 import { createCssString } from './createCssString';
 import { getIntersectingValues } from './getIntersectingValues';
 import { getUniqueValues } from './getUniqueValues';
-
-import { checkIfStringOnlyContainsReturnsOrSpaces } from '../../../frameworks/string/checkIfStringOnlyContainsReturnsOrSpaces';
-
-import { ErrorProcessNestedCss } from '../../../frameworks/errors/errors';
 
 /**
  * @description Process nested CSS into a format that puts shared/common intersecting CSS properties

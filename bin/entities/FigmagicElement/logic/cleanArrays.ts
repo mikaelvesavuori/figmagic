@@ -1,8 +1,6 @@
-import { classRepresentsTextOnlyElement } from './classRepresentsTextOnlyElement';
-
 import { UniqueCssValues } from '../../../contracts/Css';
-
 import { ErrorCleanArrays } from '../../../frameworks/errors/errors';
+import { classRepresentsTextOnlyElement } from './classRepresentsTextOnlyElement';
 
 /**
  * @description Collate/package array objects for easier handling in later steps

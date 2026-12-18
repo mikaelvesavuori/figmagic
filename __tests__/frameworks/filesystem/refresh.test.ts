@@ -1,5 +1,4 @@
 import fs from 'fs';
-import trash from 'trash';
 
 import { createFolder } from '../../../bin/frameworks/filesystem/createFolder';
 import { refresh } from '../../../bin/frameworks/filesystem/refresh';
@@ -28,5 +27,5 @@ describe('Success cases', () => {
 });
 
 afterAll(async () => {
-  await trash(['__test-refresh__']);
+  fs.rmSync('__test-refresh__', { recursive: true, force: true });
 });

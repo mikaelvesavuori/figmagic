@@ -1,13 +1,11 @@
 import { FRAME as Frame } from '../../../contracts/Figma';
 import { EasingTokens } from '../../../contracts/Tokens';
-
-import { sanitizeString } from '../../../frameworks/string/sanitizeString';
-
 import {
   ErrorMakeEasingTokensMissingProps,
   ErrorMakeEasingTokensNoChildren,
   ErrorMakeEasingTokensNoFrame,
 } from '../../../frameworks/errors/errors';
+import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 
 /**
  * @description Places all Figma easings into a clean object

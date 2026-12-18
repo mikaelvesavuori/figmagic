@@ -1,9 +1,7 @@
 import { GradientStop, Paint, Vector } from '../../contracts/Figma';
-
+import { ErrorCreateLinearGradientString } from '../../frameworks/errors/errors';
 import { calculateDegree2Point } from '../../frameworks/string/calculateDegree2Point';
 import { roundColorValue } from '../../frameworks/string/roundColorValue';
-
-import { ErrorCreateLinearGradientString } from '../../frameworks/errors/errors';
 /**
  * @description Create an RGBA-based CSS linear gradient string
  */

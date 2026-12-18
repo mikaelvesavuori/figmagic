@@ -1,7 +1,4 @@
 import { validateConfig } from '../../../../bin/entities/Config/logic/validateConfig';
-
-import { testConfig } from '../../../../testdata/testConfig';
-
 import {
   ErrorValidateBorderWidthUnit,
   ErrorValidateConfigFileName,
@@ -27,6 +24,7 @@ import {
   ErrorValidateRadiusUnit,
   ErrorValidateShadowUnit,
 } from '../../../../bin/frameworks/errors/errors';
+import { testConfig } from '../../../../testdata/testConfig';
 
 describe('Success cases', () => {
   test('It should validate a fully valid config', () => {

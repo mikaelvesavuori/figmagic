@@ -1,7 +1,8 @@
-import { parseCliArgs } from './parseCliArgs';
+import fs from 'fs';
 
+import { Config } from '../../../contracts/Config';
+import { ErrorCreateConfigurationNoDefault } from '../../../frameworks/errors/errors';
 import { loadFile } from '../../../frameworks/filesystem/loadFile';
-import { getFigmaDocumentId } from '../../../frameworks/string/getFigmaDocumentId';
 
 import {
   MsgConfigDebugCli,
@@ -9,10 +10,8 @@ import {
   MsgConfigDebugFinal,
   MsgConfigDebugRc,
 } from '../../../frameworks/messages/messages';
-
-import { ErrorCreateConfigurationNoDefault } from '../../../frameworks/errors/errors';
-
-import { Config } from '../../../contracts/Config';
+import { getFigmaDocumentId } from '../../../frameworks/string/getFigmaDocumentId';
+import { parseCliArgs } from './parseCliArgs';
 
 /**
  * @description Create Figmagic configuration object.
@@ -33,16 +32,20 @@ export async function createConfiguration(
   const defaultConfig: Config = baseConfig;
 
   // RC file configuration
-  // @ts-ignore
   const rcConfig: Config = (() => {
     if (userConfigPath && userConfigPath !== '') {
+      if (!fs.existsSync(userConfigPath)) return {} as Config;
       try {
         return loadFile(userConfigPath) as Config;
-      } catch (_e) {
-        //
+      } catch (error: any) {
+        throw Error(
+          `Failed to parse user configuration at "${userConfigPath}": ${
+            error?.message || error
+          }`,
+        );
       }
     }
-    return {};
+    return {} as Config;
   })();
 
   // Env var configuration
@@ -93,16 +96,24 @@ function printConfigs(
   config: Record<string, unknown>,
 ): void {
   console.log(MsgConfigDebugEnv);
-  console.log(envConfig);
+  console.log(redactSecrets(envConfig));
 
   console.log(MsgConfigDebugCli);
-  console.log(cliConfig);
+  console.log(redactSecrets(cliConfig));
 
   console.log(MsgConfigDebugRc);
-  console.log(rcConfig);
+  console.log(redactSecrets(rcConfig));
 
   console.log(MsgConfigDebugFinal);
-  console.log(config);
+  console.log(redactSecrets(config));
+}
+
+function redactSecrets(obj: Record<string, unknown>): Record<string, unknown> {
+  const redacted = { ...obj };
+  for (const key of Object.keys(redacted)) {
+    if (key.toLowerCase() === 'token' && redacted[key]) redacted[key] = '***';
+  }
+  return redacted;
 }
 
 const getEnvUrl = (

@@ -2,17 +2,15 @@ import { OutputFormatColors } from '../../../contracts/Config';
 import { Imports } from '../../../contracts/Imports';
 import { TokenMatch, TokenMatchRaw } from '../../../contracts/TokenMatch';
 import { Tokens } from '../../../contracts/Tokens';
-
-import { convertRgbaToHex } from '../../../frameworks/string/convertRgbaToHex';
-import { getAlphaInPercent } from '../../../frameworks/string/getAlphaInPercent';
-import { normalizeUnits } from '../../../frameworks/string/normalizeUnits';
-
 import {
   ErrorGetTokenMatch,
   ErrorGetTokenMatchNoRemSize,
 } from '../../../frameworks/errors/errors';
 import { MsgGetTokenMatchNoMatch } from '../../../frameworks/messages/messages';
 import { convertHexToRgba } from '../../../frameworks/string/convertHexToRgba';
+import { convertRgbaToHex } from '../../../frameworks/string/convertRgbaToHex';
+import { getAlphaInPercent } from '../../../frameworks/string/getAlphaInPercent';
+import { normalizeUnits } from '../../../frameworks/string/normalizeUnits';
 
 export function getTokenMatch(
   tokens: Tokens,

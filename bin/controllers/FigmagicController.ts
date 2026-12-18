@@ -1,12 +1,10 @@
 import { Config } from '../contracts/Config';
 import { FigmaData } from '../contracts/FigmaData';
-
+import { ErrorFigmagicController } from '../frameworks/errors/errors';
+import { MsgJobComplete } from '../frameworks/messages/messages';
 import { createElements } from '../usecases/createElements';
 import { createGraphics } from '../usecases/createGraphics';
 import { createTokens } from '../usecases/createTokens';
-
-import { ErrorFigmagicController } from '../frameworks/errors/errors';
-import { MsgJobComplete } from '../frameworks/messages/messages';
 
 /**
  * @description The main orchestration/controller point for Figmagic

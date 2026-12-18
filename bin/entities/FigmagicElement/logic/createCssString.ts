@@ -1,9 +1,7 @@
 import { IntersectingCssValues, UniqueCssValues } from '../../../contracts/Css';
-
+import { ErrorCreateCssString } from '../../../frameworks/errors/errors';
 import { getId } from '../../../frameworks/string/getId';
 import { removeAllIds } from '../../../frameworks/string/removeAllIds';
-
-import { ErrorCreateCssString } from '../../../frameworks/errors/errors';
 
 /**
  * @description Create CSS string literal

@@ -1,5 +1,4 @@
 import fs from 'fs';
-import trash from 'trash';
 
 import { writeBaseJson } from '../../../bin/frameworks/filesystem/writeBaseJson';
 
@@ -40,5 +39,5 @@ describe('Success cases', () => {
 });
 
 afterAll(async () => {
-  await trash(TEST_FOLDER);
+  fs.rmSync(TEST_FOLDER, { recursive: true, force: true });
 });

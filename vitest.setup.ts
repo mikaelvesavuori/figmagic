@@ -1,3 +1,5 @@
+import { afterAll, afterEach, beforeAll } from 'vitest';
+
 import { mockServer } from './__tests__/mocks';
 
 // Allow mocking to be enabled / disabled

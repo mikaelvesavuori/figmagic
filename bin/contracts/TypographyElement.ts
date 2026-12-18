@@ -1,10 +1,9 @@
-import { FRAME as Frame } from './Figma';
-
 import {
   LetterSpacingUnit,
   OutputFormatColors,
   OutputFormatTokens,
 } from './Config';
+import { FRAME as Frame } from './Figma';
 
 export type TypographyElement = {
   letterSpacingUnit: LetterSpacingUnit;

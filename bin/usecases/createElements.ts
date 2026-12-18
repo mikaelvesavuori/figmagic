@@ -1,18 +1,15 @@
 import { Config } from '../contracts/Config';
 import { Element, GraphicElementsMap } from '../contracts/Element';
 import { FigmaData } from '../contracts/FigmaData';
-
+import { FigmagicElement } from '../contracts/FigmagicElement';
+import { ErrorCreateElements } from '../frameworks/errors/errors';
+import { refresh } from '../frameworks/filesystem/refresh';
+import { MsgSyncElements } from '../frameworks/messages/messages';
 import { createPage } from './interactors/common/createPage';
 import { processElements } from './interactors/elements/processElements';
 import { processGraphicElementsMap } from './interactors/elements/processGraphicElementsMap';
 import { writeElements } from './interactors/elements/writeElements';
 import { writeGraphicElementsMap } from './interactors/elements/writeGraphicElementsMap';
-
-import { refresh } from '../frameworks/filesystem/refresh';
-
-import { FigmagicElement } from '../contracts/FigmagicElement';
-import { ErrorCreateElements } from '../frameworks/errors/errors';
-import { MsgSyncElements } from '../frameworks/messages/messages';
 
 /**
  * @description Use case for syncing (creating) React elements from Figma files

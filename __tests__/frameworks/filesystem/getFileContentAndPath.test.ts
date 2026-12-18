@@ -1,5 +1,9 @@
+import {
+  ErrorGetFileContentAndPath,
+  ErrorGetFileContentAndPathMissingFields,
+  ErrorGetFileContentAndPathNoReturn,
+} from '../../../bin/frameworks/errors/errors';
 import { getFileContentAndPath } from '../../../bin/frameworks/filesystem/getFileContentAndPath';
-
 import {
   expectedCss,
   expectedEnum,
@@ -13,12 +17,6 @@ import {
   getFileContentAndPathOperationStyle,
   getFileContentAndPathOperationToken,
 } from '../../../testdata/getFileContentAndPathOperation';
-
-import {
-  ErrorGetFileContentAndPath,
-  ErrorGetFileContentAndPathMissingFields,
-  ErrorGetFileContentAndPathNoReturn,
-} from '../../../bin/frameworks/errors/errors';
 
 describe('Failure cases', () => {
   test('It should throw an error if running without arguments', () => {
@@ -90,7 +88,7 @@ describe('Success cases', () => {
         getFileContentAndPath(data),
       ).toMatchObject({
         fileContent: expectedEnum,
-        filePath: 'tokens/colors',
+        filePath: 'tokens/colors.mjs',
       });
     });
 

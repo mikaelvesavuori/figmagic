@@ -1,6 +1,6 @@
 {
   "name": "figmagic",
-  "version": "4.6.0",
+  "version": "4.7.0",
   "license": "MIT",
   "author": "Mikael Vesavuori",
   "description": "Figmagic is the missing piece between DevOps and design: Generate design tokens, export graphics, and extract design token-driven React components from your Figma documents.",
@@ -43,32 +43,36 @@
     "clean": "rm -rf .figmagic-trash/",
     "build": "rm -rf build && tsup index.ts --format esm,cjs --dts && mv dist build",
     "test": "npm run test:unit",
-    "test:unit": "npx jest __tests__ --collectCoverage",
-    "test:watch": "npx jest --clearCache && jest __tests__ --collectCoverage --watch",
-    "test:types": "npx type-coverage --strict --at-least 97.5",
-    "test:dependencies": "npx depcruise bin",
-    "test:licenses": "npx license-compliance --production --direct --allow \"MIT;ISC;0BSD;BSD-2-Clause;BSD-3-Clause;Apache-2.0;Unlicense;CC0-1.0\" --exclude \"/^@getstarlite/\"",
-    "lint": "npx @biomejs/biome check --write ./bin ./__tests__ --files-max-size 2000000",
+    "test:unit": "vitest run --coverage",
+    "test:watch": "vitest",
+    "test:types": "type-coverage --strict --at-least 97.5",
+    "test:dependencies": "depcruise bin index.ts",
+    "test:licenses": "license-compliance --production --direct --allow \"MIT;ISC;0BSD;BSD-2-Clause;BSD-3-Clause;Apache-2.0;Unlicense;CC0-1.0\" --exclude \"/^@getstarlite/\"",
+    "lint": "biome check --write ./bin ./__tests__",
     "docs": "npm run docs:typedoc && npm run docs:diagrams && cp -r images typedoc-docs",
-    "docs:typedoc": "npx typedoc --entryPoints bin --entryPointStrategy expand --exclude '**/*+(test).ts' --externalPattern 'node_modules/**/*' --excludeExternals --customCss ./typedoc.theme.css --out typedoc-docs",
-    "docs:diagrams": "npx depcruise bin --include-only '^bin' --output-type dot | dot -T svg > images/dependency-graph.svg",
+    "docs:typedoc": "typedoc --entryPoints bin --entryPointStrategy expand --exclude '**/*+(test).ts' --externalPattern 'node_modules/**/*' --excludeExternals --customCss ./typedoc.theme.css --out typedoc-docs",
+    "docs:diagrams": "depcruise bin --include-only '^bin' --output-type dot | dot -T svg > images/dependency-graph.svg",
     "prepare": "husky"
   },
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "joi": "^18.3.2"
+  },
   "devDependencies": {
-    "@biomejs/biome": "1",
-    "@types/jest": "latest",
-    "@types/node": "latest",
-    "dependency-cruiser": "16",
+    "@biomejs/biome": "2",
+    "@types/node": "26",
+    "@vitest/coverage-v8": "5",
+    "dependency-cruiser": "18",
     "husky": "9",
-    "jest": "29",
     "license-compliance": "latest",
-    "msw": "2",
-    "trash": "7",
-    "ts-jest": "29",
-    "tsup": "8",
+    "msw": "3",
+    "tsup": "9",
     "type-coverage": "2",
     "typedoc": "latest",
-    "typescript": "5"
+    "typescript": "6",
+    "vitest": "5"
   },
   "contributors": [
     {

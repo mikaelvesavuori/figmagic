@@ -2,7 +2,7 @@
 
 # Figmagic
 
-![Build Status](https://github.com/mikaelvesavuori/figmagic/workflows/main/badge.svg) [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fmikaelvesavuori%2Ffigmagic.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fmikaelvesavuori%2Ffigmagic?ref=badge_shield) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=mikaelvesavuori_figmagic&metric=alert_status)](https://sonarcloud.io/dashboard?id=mikaelvesavuori_figmagic) [![CodeScene Code Health](https://codescene.io/projects/8364/status-badges/code-health)](https://codescene.io/projects/8364) [![CodeScene System Mastery](https://codescene.io/projects/8364/status-badges/system-mastery)](https://codescene.io/projects/8364) [![codecov](https://codecov.io/gh/mikaelvesavuori/figmagic/branch/main/graph/badge.svg)](https://codecov.io/gh/mikaelvesavuori/figmagic) [![Maintainability](https://api.codeclimate.com/v1/badges/1a609622737c6c48225c/maintainability)](https://codeclimate.com/github/mikaelvesavuori/figmagic/maintainability) <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section --> [![All Contributors](https://img.shields.io/badge/all_contributors-13-orange.svg?style=flat-square)](#contributors-) <!-- ALL-CONTRIBUTORS-BADGE:END -->
+![Build Status](https://github.com/mikaelvesavuori/figmagic/workflows/main/badge.svg) [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fmikaelvesavuori%2Ffigmagic.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fmikaelvesavuori%2Ffigmagic?ref=badge_shield) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=mikaelvesavuori_figmagic&metric=alert_status)](https://sonarcloud.io/dashboard?id=mikaelvesavuori_figmagic) [![CodeScene Code Health](https://codescene.io/projects/8364/status-badges/code-health)](https://codescene.io/projects/8364) [![CodeScene System Mastery](https://codescene.io/projects/8364/status-badges/system-mastery)](https://codescene.io/projects/8364) <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section --> [![All Contributors](https://img.shields.io/badge/all_contributors-13-orange.svg?style=flat-square)](#contributors-) <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
 > Figmagic is the missing piece between DevOps and design: Generate design tokens, export graphics, and extract design token-driven React components from your Figma documents.
 
@@ -125,7 +125,7 @@ _Figmagic Example Demo: On the left is a big Figma component assembled of a numb
 
 **Please note:** Figmagic requires that your document structure follows the conventions in this document; a full setup can be seen in the template at [https://www.figma.com/community/file/821094451476848226/Figmagic-%E2%80%94-Design-System-for-Tokens](https://www.figma.com/community/file/821094451476848226/Figmagic-%E2%80%94-Design-System-for-Tokens).
 
-Figmagic is compiled from Typescript to ES6, so you should have Node 12 or later (Node 14 and newer recommended) for it to work on your machine.
+Figmagic is compiled from Typescript to ES6. The supported Node.js version is 22 or later (Node 26 LTS recommended).
 
 ### Installation
 
@@ -155,6 +155,13 @@ First of all, get your Figma API token and Figma URL:
 
 - Get your file ID by right-clicking your Figma tab inside of the app and click `Copy Link`—the first, long junk-looking bit is the ID.
 - For more on API keys, [go to Figma's developer docs](https://www.figma.com/developers/docs).
+
+A note on personal access tokens (PATs):
+
+- New PATs can be given a maximum expiry of 90 days, so plan to rotate your token.
+- Create your token with the granular scopes `file_content:read` (required) and, if you use `--versionName`, `file_versions:read`. The legacy `files:read` scope still works but is deprecated.
+- Rate limits (in effect since November 17, 2025) apply per endpoint tier: `GET file` and `GET images` are Tier 1 (roughly 6–20 requests per month for View/Collab seats, 10–20 per minute for Dev/Full seats); `GET file versions` is Tier 2. On a View seat you can exhaust the API allowance quickly — use `recompileLocal: true` to work from the local JSON dump instead of re-fetching.
+- If you get a `429`, Figmagic retries a few times automatically; if it persists, check your seat type and the `Retry-After` header.
 
 Pass in your Figma API token and Figma URL by either:
 

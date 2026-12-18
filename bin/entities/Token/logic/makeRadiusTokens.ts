@@ -1,15 +1,13 @@
 import { RadiusUnit } from '../../../contracts/Config';
 import { FRAME as Frame } from '../../../contracts/Figma';
 import { RadiusTokens } from '../../../contracts/Tokens';
-
-import { normalizeUnits } from '../../../frameworks/string/normalizeUnits';
-import { sanitizeString } from '../../../frameworks/string/sanitizeString';
-
 import {
   ErrorMakeRadiusTokensMissingProps,
   ErrorMakeRadiusTokensNoChildren,
   ErrorMakeRadiusTokensNoFrame,
 } from '../../../frameworks/errors/errors';
+import { normalizeUnits } from '../../../frameworks/string/normalizeUnits';
+import { sanitizeString } from '../../../frameworks/string/sanitizeString';
 
 /**
  * @description Places all Figma radii into a clean object

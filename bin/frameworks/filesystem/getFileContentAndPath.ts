@@ -11,7 +11,13 @@ import type {
   FileContentWithPath,
   GetFileDataOperation,
 } from '../../contracts/Write';
-
+import { createEnumStringOutOfObject } from '../../frameworks/string/createEnumStringOutOfObject';
+import {
+  ErrorGetFileContentAndPath,
+  ErrorGetFileContentAndPathMissingFields,
+  ErrorGetFileContentAndPathNoReturn,
+} from '../errors/errors';
+import { MsgGeneratedFileWarning } from '../messages/messages';
 import {
   prepComponent,
   prepCss,
@@ -20,15 +26,6 @@ import {
   prepStorybook,
   prepStyledComponents,
 } from './prepFile';
-
-import { createEnumStringOutOfObject } from '../../frameworks/string/createEnumStringOutOfObject';
-
-import {
-  ErrorGetFileContentAndPath,
-  ErrorGetFileContentAndPathMissingFields,
-  ErrorGetFileContentAndPathNoReturn,
-} from '../errors/errors';
-import { MsgGeneratedFileWarning } from '../messages/messages';
 
 /**
  * Orchestrator to get file content and path, before writing files
@@ -61,12 +58,12 @@ export function getFileContentAndPath(
       return { fileContent: `${JSON.stringify(file, null, ' ')}`, filePath };
     },
     token: () => {
+      filePath += `.${format}`;
       if (metadata?.dataType === 'enum')
         return {
           fileContent: getTokenString(file, name, format, metadata.dataType),
           filePath,
         };
-      filePath += `.${format}`;
       return { fileContent: getTokenString(file, name, format), filePath };
     },
     component: () => {

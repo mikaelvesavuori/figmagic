@@ -2,11 +2,9 @@ import { OutputFormatColors } from '../../../../contracts/Config';
 import { Imports } from '../../../../contracts/Imports';
 import { ParsedElementMetadataInterface } from '../../../../contracts/ParsedElementMetadataInterface';
 import { Color } from '../../../../contracts/Parsing';
-
+import { ErrorParseBackgroundColor } from '../../../../frameworks/errors/errors';
 import { getTokenMatch } from '../getTokenMatch';
 import { updateParsing } from './updateParsing';
-
-import { ErrorParseBackgroundColor } from '../../../../frameworks/errors/errors';
 
 type BackgroundColorParams = {
   colors: Color;

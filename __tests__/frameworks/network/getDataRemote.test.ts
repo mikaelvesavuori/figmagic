@@ -35,4 +35,11 @@ describe('Success cases', () => {
       getDataRemote(FIGMA_TOKEN, FIGMA_URL, 'Version 4.1.0'),
     ).resolves.toBeTruthy();
   });
+
+  test('It should throw an error if the named version does not exist', async () => {
+    await expect(
+      // @ts-ignore
+      getDataRemote(FIGMA_TOKEN, FIGMA_URL, 'Version 999.0.0'),
+    ).rejects.toThrow();
+  });
 });

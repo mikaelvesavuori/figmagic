@@ -1,5 +1,4 @@
 import fs from 'fs';
-import trash from 'trash';
 
 import { createTokens } from '../../bin/usecases/createTokens';
 
@@ -17,7 +16,7 @@ describe('Success cases', () => {
     await createTokens(CONFIG, DATA);
     const FILE_EXISTS = fs.existsSync(CONFIG.outputFolderTokens);
     expect(FILE_EXISTS).toBe(true);
-    trash(CONFIG.outputFolderTokens);
+    fs.rmSync(CONFIG.outputFolderTokens, { recursive: true, force: true });
   });
 });
 
@@ -36,6 +35,6 @@ describe('Failure cases', () => {
       // @ts-ignore
       createTokens(CONFIG, DATA),
     ).rejects.toThrowError();
-    await trash(CONFIG.outputFolderTokens);
+    fs.rmSync(CONFIG.outputFolderTokens, { recursive: true, force: true });
   });
 });

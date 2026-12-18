@@ -1,5 +1,4 @@
 import fs from 'fs';
-import trash from 'trash';
 
 import { downloadFile } from '../../../bin/frameworks/network/downloadFile';
 
@@ -17,7 +16,7 @@ describe('Failure cases', () => {
         'https://s3-us-west-2.amazonaws.com/figma-alpha-api/img/0882/9cc7/c4731c8d0df07592cd6f7dc0519bb3bb-asdf',
         '__downloadFile-fail-image__.svg',
       ),
-    ).rejects.toBeNull();
+    ).rejects.toThrow(/status code 403/);
   });
 });
 
@@ -34,5 +33,5 @@ describe('Success cases', () => {
 });
 
 afterAll(async () => {
-  await trash(FILENAME);
+  fs.rmSync(FILENAME, { recursive: true, force: true });
 });

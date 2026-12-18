@@ -1,18 +1,14 @@
 import * as path from 'path';
-
+import { FRAME as Frame } from '../../../bin/contracts/Figma';
 import { makeConfiguration } from '../../../bin/entities/Config/index';
 import { makeFigmagicElement } from '../../../bin/entities/FigmagicElement/index';
-
-import { FRAME as Frame } from '../../../bin/contracts/Figma';
-
-import { flatH1Element } from '../../../testdata/elements/flatH1Element';
-import { flatSliderElement } from '../../../testdata/elements/flatSliderElement';
-import { nestedSelectElement } from '../../../testdata/elements/nestedSelectElement';
-
 import {
   buttonElement,
   validButtonFigmagicElement,
 } from '../../../testdata/elements/buttonElement';
+import { flatH1Element } from '../../../testdata/elements/flatH1Element';
+import { flatSliderElement } from '../../../testdata/elements/flatSliderElement';
+import { nestedSelectElement } from '../../../testdata/elements/nestedSelectElement';
 
 describe('Failure cases', () => {
   test('It should throw an error if called without any arguments', () => {
